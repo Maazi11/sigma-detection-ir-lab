@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sigma-detection-ir-lab"
+version = "0.1.0"
+description = "Sigma detection rules with an offline evaluator, labelled-event validation, alert prioritisation, incident grouping, NIST 800-61 incident reports and ATT&CK Navigator export."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Maaz Bin Iftikhar" }]
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0", "Jinja2>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+sigmalab = "sigmalab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sigmalab = ["templates/*.j2"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
