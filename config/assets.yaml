@@ -1,0 +1,7 @@
+# Asset inventory used for alert prioritisation (synthetic). Keys are short host names.
+assets:
+  ws-fin-07:  {criticality: high,     role: Finance workstation (payments)}
+  dc01:       {criticality: critical, role: Domain controller}
+  srv-upd-01: {criticality: medium,   role: SCCM / update server}
+  srv-bkp-01: {criticality: high,     role: Backup server}
+  ws-hr-03:   {criticality: medium,   role: HR workstation}
