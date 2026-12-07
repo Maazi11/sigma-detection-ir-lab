@@ -1,0 +1,35 @@
+title: Account and Privileged Group Discovery
+id: 827c344d-2d63-5cc0-9854-cf6d1df8fada
+status: experimental
+description: whoami with privileges/groups, or net.exe querying domain users or privileged groups. Common early reconnaissance after initial access.
+references:
+  - https://attack.mitre.org/techniques/T1087/002/
+author: Muhammad Maaz Bin Iftikhar
+date: 2026-12-07
+tags:
+  - attack.discovery
+  - attack.t1033
+  - attack.t1087.002
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_whoami:
+    Image|endswith: '\whoami.exe'
+    CommandLine|contains:
+      - '/all'
+      - '/priv'
+      - '/groups'
+  selection_net:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+    CommandLine|contains:
+      - 'domain admins'
+      - 'enterprise admins'
+      - 'user /domain'
+      - 'group /domain'
+  condition: 1 of selection_*
+falsepositives:
+  - Administrators and helpdesk scripts; correlate with other alerts before escalating
+level: low

@@ -1,0 +1,32 @@
+title: Suspicious Access to LSASS Memory
+id: 9bcd9bda-8431-56c4-bed9-0d26736c9cf7
+status: experimental
+description: A process opened lsass.exe with memory-read access rights, as credential dumping tools do. Antivirus is filtered.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+author: Muhammad Maaz Bin Iftikhar
+date: 2026-12-07
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+logsource:
+  product: windows
+  category: process_access
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess:
+      - '0x1010'
+      - '0x1410'
+      - '0x1438'
+      - '0x143a'
+      - '0x1fffff'
+  filter_av:
+    SourceImage|endswith:
+      - '\MsMpEng.exe'
+      - '\csrss.exe'
+      - '\wininit.exe'
+  condition: selection and not filter_av
+falsepositives:
+  - Other security products; add them to filter_av after verification
+level: high

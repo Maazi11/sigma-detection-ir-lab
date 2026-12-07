@@ -1,0 +1,31 @@
+title: PowerShell Encoded Command
+id: f44d846b-d555-5087-9cb0-683d80469d8b
+status: experimental
+description: PowerShell started with an encoded command, which hides the script content from casual inspection.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+author: Muhammad Maaz Bin Iftikhar
+date: 2026-12-07
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.defense-evasion
+  - attack.t1027
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_image:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_flag:
+    CommandLine|contains:
+      - ' -enc '
+      - ' -encodedcommand '
+      - ' -ec '
+      - ' -e JAB'
+  condition: all of selection_*
+falsepositives:
+  - Some management agents (SCCM, Intune scripts) use encoded commands; baseline and filter by parent
+level: medium
