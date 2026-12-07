@@ -1,0 +1,101 @@
+{
+  "name": "sigma-detection-ir-lab",
+  "domain": "enterprise-attack",
+  "versions": {
+    "attack": "17",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "description": "Techniques detected in the synthetic incident dataset",
+  "techniques": [
+    {
+      "techniqueID": "T1003.001",
+      "score": 2,
+      "comment": "LSASS Dump via comsvcs.dll MiniDump; Suspicious Access to LSASS Memory",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1027",
+      "score": 2,
+      "comment": "PowerShell Encoded Command",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1033",
+      "score": 2,
+      "comment": "Account and Privileged Group Discovery",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 1,
+      "comment": "Scheduled Task Created From Command Line",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 2,
+      "comment": "PowerShell Encoded Command",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1070.001",
+      "score": 2,
+      "comment": "Windows Event Log Cleared With wevtutil",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1087.002",
+      "score": 2,
+      "comment": "Account and Privileged Group Discovery",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 1,
+      "comment": "Certutil Used to Download a File",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1204.002",
+      "score": 1,
+      "comment": "Office Application Spawns Shell or Script Host",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1218.011",
+      "score": 1,
+      "comment": "LSASS Dump via comsvcs.dll MiniDump",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1490",
+      "score": 1,
+      "comment": "Volume Shadow Copies Deleted",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1562.001",
+      "score": 1,
+      "comment": "Microsoft Defender Protection Disabled via PowerShell",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1566.001",
+      "score": 1,
+      "comment": "Office Application Spawns Shell or Script Host",
+      "enabled": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#fff3b0",
+      "#e85d04",
+      "#9d0208"
+    ],
+    "minValue": 0,
+    "maxValue": 2
+  },
+  "legendItems": [],
+  "showTacticRowBackground": true
+}
