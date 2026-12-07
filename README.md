@@ -76,9 +76,9 @@ that **look like** the attack (hash checks, updater tasks, AV scanning LSASS, lo
 queries, an SCCM script).
 
 ```
-24 events, 10 rules → 13 alerts → 2 incidents (validation PASS: TP 13, FP 0, FN 0)
-  [P1] 100  INC-20261203-001  WS-FIN-07.corp.local     12 alerts  initial-access → execution → persistence → defense-evasion → credential-access → discovery → command-and-control → impact
-  [P3]  41  INC-20261203-002  SRV-UPD-01.corp.local     1 alerts  execution → defense-evasion
+24 events, 10 rules -> 13 alerts -> 2 incidents (validation PASS: TP 13, FP 0, FN 0)
+  [P1] 100  INC-20261203-001  WS-FIN-07.corp.local     12 alerts  initial-access -> execution -> persistence -> defense-evasion -> credential-access -> discovery -> command-and-control -> impact
+  [P3]  41  INC-20261203-002  SRV-UPD-01.corp.local     1 alerts  execution -> defense-evasion
 ```
 
 - **Triage works as intended:** the 12-alert intrusion on a high-criticality
@@ -117,7 +117,7 @@ in this repo** (planned, see roadmap).
 ```bash
 pytest -v
 ```
-48 tests: field modifiers, wildcards, `null`, keyword search, condition
+49 tests: field modifiers, wildcards, `null`, keyword search, condition
 precedence (`not` > `and` > `or`, parentheses, `1 of`/`all of`/`them`), error
 handling for unsupported or broken rules, linting, the full validation (0 FP / 0 FN),
 a deliberately missed variant (`wbadmin delete catalog`) to prove false negatives

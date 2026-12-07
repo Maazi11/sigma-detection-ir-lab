@@ -22,6 +22,9 @@ def _common(p: argparse.ArgumentParser) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):  # legacy Windows consoles (cp1252/cp437) can't print every character
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     ap = argparse.ArgumentParser(prog="sigmalab", description="Sigma detection testing, alert triage and incident reports.")
     ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -72,10 +75,10 @@ def main(argv: list[str] | None = None) -> int:
     (out / "attack-navigator-layer.json").write_text(report.dumps(report.navigator_layer(alerts)), encoding="utf-8")
     (out / "report.html").write_text(report.html(incidents, result, alerts), encoding="utf-8")
 
-    print(f"{len(events)} events, {len(rules)} rules → {len(alerts)} alerts → {len(incidents)} incidents "
+    print(f"{len(events)} events, {len(rules)} rules -> {len(alerts)} alerts -> {len(incidents)} incidents "
           f"(validation {'PASS' if result['passed'] else 'FAIL'}: TP {result['totals']['tp']}, FP {result['totals']['fp']}, FN {result['totals']['fn']})")
     for inc in incidents:
-        print(f"  [{inc.severity}] {inc.score:3}  {inc.id}  {inc.host:24} {len(inc.alerts):2} alerts  {' → '.join(inc.tactics)}")
+        print(f"  [{inc.severity}] {inc.score:3}  {inc.id}  {inc.host:24} {len(inc.alerts):2} alerts  {' -> '.join(inc.tactics)}")
     print(f"Reports written to {out}/")
     return 0
 

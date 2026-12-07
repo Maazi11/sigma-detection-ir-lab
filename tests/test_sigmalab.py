@@ -179,7 +179,7 @@ def test_cli_investigate(tmp_path, capsys):
     names = {p.name for p in tmp_path.iterdir()}
     assert {"report.html", "validation.md", "alerts.json", "incidents.json", "attack-navigator-layer.json"} <= names
     assert any(n.startswith("INC-") for n in names)
-    assert "13 alerts → 2 incidents" in capsys.readouterr().out
+    assert "13 alerts -> 2 incidents" in capsys.readouterr().out
 
 
 def test_cli_validate_and_lint_exit_codes(tmp_path):
@@ -195,3 +195,11 @@ def test_decode_encoded_powershell():
     assert report.decode_powershell("powershell -File x.ps1") is None
     inc = triage.group_incidents(engine.run(RULES, EVENTS), ASSETS)[0]
     assert "$c=New-Object Net.WebClient" in report.extract_iocs(inc)["decoded_powershell"]
+
+
+def test_cli_survives_legacy_windows_console(tmp_path, monkeypatch):
+    import io
+    import sys
+    out = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+    monkeypatch.setattr(sys, "stdout", out)
+    assert cli.main(["investigate", "--out", str(tmp_path)]) == 0
