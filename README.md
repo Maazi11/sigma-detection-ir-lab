@@ -148,7 +148,5 @@ precision/recall) · alert triage and prioritisation · incident response (NIST 
 - MITRE ATT&CK: https://attack.mitre.org/ · LOLBAS project: https://lolbas-project.github.io/
 - Atomic Red Team (for future real-telemetry tests): https://github.com/redcanaryco/atomic-red-team
 
-Parts of this project were developed with AI assistance.
-
 ## License
 MIT
